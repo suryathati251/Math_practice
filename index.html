@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Math Stars 🌟 | Fun Math Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #FFF9F0;
+    --card: #ffffff;
+    --primary: #FF6B6B;
+    --secondary: #4ECDC4;
+    --accent: #FFE66D;
+    --purple: #A855F7;
+    --blue: #3B82F6;
+    --green: #22C55E;
+    --orange: #F97316;
+    --text: #1E1B4B;
+    --muted: #6B7280;
+    --shadow: 0 8px 32px rgba(0,0,0,0.12);
+    --radius: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Bubbly background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(255,107,107,0.12) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(78,205,196,0.12) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(255,230,109,0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 20px; }
+
+  /* ── HEADER ── */
+  header {
+    text-align: center;
+    padding: 30px 0 20px;
+  }
+  header h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--purple), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+  }
+  header p { color: var(--muted); font-size: 1.1rem; margin-top: 6px; }
+
+  /* ── SCREENS ── */
+  .screen { display: none; animation: fadeIn 0.4s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── GRADE GRID ── */
+  .grade-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .grade-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    cursor: pointer;
+    border: 3px solid transparent;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .grade-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    border-radius: inherit;
+  }
+  .grade-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.16); }
+  .grade-card:hover { border-color: currentColor; }
+
+  .grade-card .emoji { font-size: 2.8rem; display: block; margin-bottom: 10px; }
+  .grade-card .grade-name {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 1.2rem;
+    display: block;
+  }
+  .grade-card .grade-desc { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+  .g4  { color: #EF4444; } .g4::before  { background: #EF4444; }
+  .g5  { color: #F97316; } .g5::before  { background: #F97316; }
+  .g6  { color: #EAB308; } .g6::before  { background: #EAB308; }
+  .g7  { color: #22C55E; } .g7::before  { background: #22C55E; }
+  .g8  { color: #3B82F6; } .g8::before  { background: #3B82F6; }
+  .g12 { color: #8B5CF6; } .g12::before { background: #8B5CF6; }
+  .gsat{ color: #EC4899; } .gsat::before{ background: #EC4899; }
+
+  /* ── TOPIC GRID ── */
+  .back-btn {
+    background: none;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 0;
+    margin-bottom: 16px;
+    transition: color 0.2s;
+  }
+  .back-btn:hover { color: var(--text); }
+
+  .screen-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .topic-btn {
+    background: var(--card);
+    border: 3px solid #E5E7EB;
+    border-radius: 16px;
+    padding: 20px 16px;
+    text-align: center;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: all 0.2s;
+  }
+  .topic-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+    color: var(--primary);
+  }
+  .topic-btn .t-emoji { font-size: 2rem; display: block; margin-bottom: 8px; }
+
+  /* ── QUIZ SCREEN ── */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .quiz-info { font-weight: 700; font-size: 1rem; color: var(--muted); }
+
+  .timer-badge {
+    background: var(--primary);
+    color: white;
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    font-family: 'Baloo 2', cursive;
+    min-width: 70px;
+    text-align: center;
+    transition: background 0.3s;
+  }
+  .timer-badge.warning { background: var(--orange); }
+  .timer-badge.danger  { background: #EF4444; animation: pulse 0.5s infinite alternate; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+  .progress-bar {
+    height: 10px;
+    background: #E5E7EB;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary), var(--blue));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  .question-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .question-label { font-size: 0.85rem; font-weight: 700; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+  .question-text {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .choice-btn {
+    background: var(--card);
+    border: 3px solid #E5E7EB;
+    border-radius: 16px;
+    padding: 18px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: var(--text);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    transition: all 0.15s;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--blue); transform: translateY(-3px); background: #EFF6FF; }
+  .choice-btn.correct  { background: #D1FAE5; border-color: var(--green); color: #065F46; }
+  .choice-btn.wrong    { background: #FEE2E2; border-color: #EF4444; color: #991B1B; }
+  .choice-btn:disabled { cursor: not-allowed; }
+
+  .feedback-msg {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 800;
+    font-family: 'Baloo 2', cursive;
+    min-height: 36px;
+    margin-bottom: 10px;
+  }
+  .feedback-msg.correct { color: var(--green); }
+  .feedback-msg.wrong   { color: #EF4444; }
+
+  /* ── RESULTS SCREEN ── */
+  .results-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 40px 32px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    margin-top: 20px;
+  }
+  .results-emoji { font-size: 5rem; margin-bottom: 16px; display: block; }
+  .results-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .results-score {
+    font-size: 4rem;
+    font-weight: 800;
+    font-family: 'Baloo 2', cursive;
+    background: linear-gradient(135deg, var(--primary), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .results-sub { color: var(--muted); font-size: 1rem; margin: 8px 0 24px; }
+
+  .badge-earned {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent), var(--orange));
+    border-radius: 50px;
+    padding: 10px 24px;
+    font-weight: 800;
+    font-size: 1rem;
+    color: #7C2D12;
+    margin-bottom: 24px;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin: 24px 0;
+    flex-wrap: wrap;
+  }
+  .stat-box {
+    background: #F9FAFB;
+    border-radius: 14px;
+    padding: 16px 24px;
+    text-align: center;
+    min-width: 110px;
+  }
+  .stat-val { font-family: 'Baloo 2', cursive; font-size: 1.8rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.8rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), #FF8E53); color: white; box-shadow: 0 6px 20px rgba(255,107,107,0.4); }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(255,107,107,0.5); }
+  .btn-secondary { background: #F3F4F6; color: var(--text); }
+  .btn-secondary:hover { background: #E5E7EB; transform: translateY(-2px); }
+  .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+
+  /* ── SCORE TRACKER ── */
+  .scoreboard {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-top: 30px;
+  }
+  .scoreboard h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .score-list { display: flex; flex-direction: column; gap: 8px; }
+  .score-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: #F9FAFB;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .score-badge {
+    background: var(--accent);
+    color: #7C2D12;
+    border-radius: 50px;
+    padding: 3px 12px;
+    font-size: 0.85rem;
+    font-weight: 800;
+  }
+
+  /* Confetti */
+  .confetti-piece {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    top: -20px;
+    animation: confettiFall linear forwards;
+    z-index: 9999;
+    pointer-events: none;
+  }
+  @keyframes confettiFall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  @media (max-width: 500px) {
+    .choices { grid-template-columns: 1fr; }
+    .question-card { padding: 24px 18px; }
+    .results-card { padding: 28px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🌟 Math Stars</h1>
+    <p>Pick your grade and start practicing!</p>
+  </header>
+
+  <!-- GRADE SELECT -->
+  <div id="screen-grades" class="screen active">
+    <div class="grade-grid">
+      <div class="grade-card g4" onclick="selectGrade('4')">
+        <span class="emoji">🦊</span>
+        <span class="grade-name">4th Grade</span>
+        <span class="grade-desc">Multiplication, Fractions & more</span>
+      </div>
+      <div class="grade-card g5" onclick="selectGrade('5')">
+        <span class="emoji">🐬</span>
+        <span class="grade-name">5th Grade</span>
+        <span class="grade-desc">Decimals, Geometry & more</span>
+      </div>
+      <div class="grade-card g6" onclick="selectGrade('6')">
+        <span class="emoji">🦁</span>
+        <span class="grade-name">6th Grade</span>
+        <span class="grade-desc">Ratios, Integers & more</span>
+      </div>
+      <div class="grade-card g7" onclick="selectGrade('7')">
+        <span class="emoji">🦋</span>
+        <span class="grade-name">7th Grade</span>
+        <span class="grade-desc">Algebra, Probability & more</span>
+      </div>
+      <div class="grade-card g8" onclick="selectGrade('8')">
+        <span class="emoji">🚀</span>
+        <span class="grade-name">8th Grade</span>
+        <span class="grade-desc">Linear Equations, Geometry</span>
+      </div>
+      <div class="grade-card g12" onclick="selectGrade('12')">
+        <span class="emoji">🎓</span>
+        <span class="grade-name">12th Grade</span>
+        <span class="grade-desc">Pre-Calc, Trig & more</span>
+      </div>
+      <div class="grade-card gsat" onclick="selectGrade('sat')">
+        <span class="emoji">📝</span>
+        <span class="grade-name">SAT Prep</span>
+        <span class="grade-desc">Heart of Algebra & more</span>
+      </div>
+    </div>
+
+    <div id="scoreboard-section" class="scoreboard" style="display:none;">
+      <h3>🏆 Recent Scores</h3>
+      <div class="score-list" id="score-list"></div>
+    </div>
+  </div>
+
+  <!-- TOPIC SELECT -->
+  <div id="screen-topics" class="screen">
+    <button class="back-btn" onclick="showScreen('grades')">← Back</button>
+    <div class="screen-title" id="topic-title"></div>
+    <p style="color:var(--muted); font-size:0.95rem;">Choose a topic to practice</p>
+    <div class="topic-grid" id="topic-grid"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-header">
+      <button class="back-btn" onclick="confirmQuit()" style="margin:0">← Quit</button>
+      <div class="quiz-info">Question <span id="q-num">1</span> of <span id="q-total">10</span></div>
+      <div class="timer-badge" id="timer-badge">30</div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <div class="question-card">
+      <div class="question-label" id="q-topic-label"></div>
+      <div class="question-text" id="question-text"></div>
+    </div>
+    <div class="choices" id="choices"></div>
+    <div class="feedback-msg" id="feedback-msg"></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="screen-results" class="screen">
+    <div class="results-card">
+      <span class="results-emoji" id="results-emoji"></span>
+      <div class="results-title" id="results-title"></div>
+      <div class="results-score" id="results-score"></div>
+      <div class="results-sub" id="results-sub"></div>
+      <div class="badge-earned" id="badge-earned"></div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-val" id="stat-correct"></div>
+          <div class="stat-lbl">Correct</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-wrong"></div>
+          <div class="stat-lbl">Wrong</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-time"></div>
+          <div class="stat-lbl">Avg Time</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="retryQuiz()">🔁 Try Again</button>
+        <button class="btn btn-secondary" onclick="showScreen('grades')">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════════════
+const GRADES = {
+  '4': {
+    label: '4th Grade',
+    emoji: '🦊',
+    color: '#EF4444',
+    topics: {
+      'Multiplication': { emoji: '✖️', gen: () => genMul(2,12) },
+      'Division': { emoji: '➗', gen: () => genDiv(2,12) },
+      'Fractions': { emoji: '½', gen: () => genFraction() },
+      'Addition': { emoji: '➕', gen: () => genAdd(100,999) },
+      'Subtraction': { emoji: '➖', gen: () => genSub(100,999) },
+      'Place Value': { emoji: '🔢', gen: () => genPlaceValue() },
+      'Area & Perimeter': { emoji: '📐', gen: () => genArea() },
+      'Word Problems': { emoji: '📖', gen: () => genWordProblem4() },
+    }
+  },
+  '5': {
+    label: '5th Grade',
+    emoji: '🐬',
+    color: '#F97316',
+    topics: {
+      'Decimals': { emoji: '🔵', gen: () => genDecimal() },
+      'Fractions': { emoji: '½', gen: () => genFractionAdv() },
+      'Multiplication': { emoji: '✖️', gen: () => genMul(10,99) },
+      'Division': { emoji: '➗', gen: () => genDiv(10,50) },
+      'Geometry': { emoji: '📐', gen: () => genGeometry5() },
+      'Order of Ops': { emoji: '🔢', gen: () => genOrderOps() },
+      'Volume': { emoji: '📦', gen: () => genVolume() },
+      'Percentages': { emoji: '%', gen: () => genPercent() },
+    }
+  },
+  '6': {
+    label: '6th Grade',
+    emoji: '🦁',
+    color: '#EAB308',
+    topics: {
+      'Ratios': { emoji: '⚖️', gen: () => genRatio() },
+      'Integers': { emoji: '🔢', gen: () => genIntegers() },
+      'Expressions': { emoji: '🧮', gen: () => genExpression6() },
+      'Percentages': { emoji: '%', gen: () => genPercent() },
+      'Area': { emoji: '📐', gen: () => genArea() },
+      'Statistics': { emoji: '📊', gen: () => genStats() },
+      'Fractions': { emoji: '½', gen: () => genFractionAdv() },
+      'Decimals': { emoji: '🔵', gen: () => genDecimal() },
+    }
+  },
+  '7': {
+    label: '7th Grade',
+    emoji: '🦋',
+    color: '#22C55E',
+    topics: {
+      'Algebra Basics': { emoji: '🔤', gen: () => genAlgebra7() },
+      'Negative Numbers': { emoji: '−', gen: () => genNegative() },
+      'Proportions': { emoji: '⚖️', gen: () => genProportion() },
+      'Probability': { emoji: '🎲', gen: () => genProbability() },
+      'Geometry': { emoji: '📐', gen: () => genGeometry7() },
+      'Percentages': { emoji: '%', gen: () => genPercentAdv() },
+      'Expressions': { emoji: '🧮', gen: () => genExpression6() },
+      'Inequalities': { emoji: '>', gen: () => genInequality() },
+    }
+  },
+  '8': {
+    label: '8th Grade',
+    emoji: '🚀',
+    color: '#3B82F6',
+    topics: {
+      'Linear Equations': { emoji: '📈', gen: () => genLinear() },
+      'Slope': { emoji: '📉', gen: () => genSlope() },
+      'Pythagorean Theorem': { emoji: '📐', gen: () => genPythagorean() },
+      'Systems': { emoji: '🔢', gen: () => genSystems() },
+      'Exponents': { emoji: '⬆️', gen: () => genExponents() },
+      'Functions': { emoji: 'f(x)', gen: () => genFunctions() },
+      'Geometry': { emoji: '🔺', gen: () => genGeometry8() },
+      'Scientific Notation': { emoji: '🔭', gen: () => genSciNotation() },
+    }
+  },
+  '12': {
+    label: '12th Grade',
+    emoji: '🎓',
+    color: '#8B5CF6',
+    topics: {
+      'Trigonometry': { emoji: '📐', gen: () => genTrig() },
+      'Logarithms': { emoji: 'log', gen: () => genLog() },
+      'Polynomials': { emoji: '🧮', gen: () => genPoly() },
+      'Sequences': { emoji: '🔢', gen: () => genSequence() },
+      'Statistics': { emoji: '📊', gen: () => genStats12() },
+      'Complex Numbers': { emoji: 'i', gen: () => genComplex() },
+      'Exponents': { emoji: '⬆️', gen: () => genExponents() },
+      'Pre-Calc Review': { emoji: '📚', gen: () => genPreCalc() },
+    }
+  },
+  'sat': {
+    label: 'SAT Prep',
+    emoji: '📝',
+    color: '#EC4899',
+    topics: {
+      'Heart of Algebra': { emoji: '❤️', gen: () => genSATAlgebra() },
+      'Problem Solving': { emoji: '🧩', gen: () => genSATProblem() },
+      'Data Analysis': { emoji: '📊', gen: () => genSATData() },
+      'Advanced Math': { emoji: '🎓', gen: () => genSATAdvanced() },
+      'Geometry': { emoji: '📐', gen: () => genSATGeometry() },
+      'Word Problems': { emoji: '📖', gen: () => genSATWord() },
+      'Inequalities': { emoji: '>', gen: () => genSATInequality() },
+      'Functions': { emoji: 'f(x)', gen: () => genFunctions() },
+    }
+  }
+};
+
+// ══════════════════════════════════════════════
+//  QUESTION GENERATORS
+// ══════════════════════════════════════════════
+function rnd(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function shuffle(arr){ for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr; }
+function makeChoices(correct, gen, count=4){
+  const wrong = new Set([String(correct)]);
+  const choices = [correct];
+  let tries = 0;
+  while(choices.length < count && tries < 100){
+    const c = gen(); tries++;
+    if(!wrong.has(String(c))){ wrong.add(String(c)); choices.push(c); }
+  }
+  return shuffle(choices);
+}
+
+function genMul(min,max){ const a=rnd(min,max),b=rnd(min,max),ans=a*b; return { q:`${a} × ${b} = ?`, a:ans, choices:makeChoices(ans,()=>rnd(min*min,max*max)) }; }
+function genDiv(min,max){ const b=rnd(min,max),ans=rnd(min,max),a=b*ans; return { q:`${a} ÷ ${b} = ?`, a:ans, choices:makeChoices(ans,()=>rnd(1,max)) }; }
+function genAdd(min,max){ const a=rnd(min,max),b=rnd(min,max),ans=a+b; return { q:`${a} + ${b} = ?`, a:ans, choices:makeChoices(ans,()=>rnd(min*2,max*2)) }; }
+function genSub(min,max){ const a=rnd(min,max),b=rnd(1,a),ans=a-b; return { q:`${a} − ${b} = ?`, a:ans, choices:makeChoices(ans,()=>rnd(0,max)) }; }
+
+function genFraction(){
+  const d=rnd(2,10), n1=rnd(1,d-1), n2=rnd(1,d-1), n=n1+n2;
+  const ans = n>=d ? `${Math.floor(n/d)} ${n%d>0?`${n%d}/${d}`:''}`.trim() : `${n}/${d}`;
+  const wrongs = [`${n1}/${d}`, `${n2}/${d}`, `${n+1}/${d}`, `${n-1}/${d}`].filter(x=>x!==ans);
+  return { q:`${n1}/${d} + ${n2}/${d} = ?`, a:ans, choices:shuffle([ans,...wrongs.slice(0,3)]) };
+}
+
+function genFractionAdv(){
+  const d1=rnd(2,6),d2=rnd(2,6),n1=rnd(1,d1),n2=rnd(1,d2);
+  const lcd=d1*d2, num=n1*d2+n2*d1, g=gcd(num,lcd), ans=`${num/g}/${lcd/g}`;
+  const w=[`${n1+n2}/${d1+d2}`,`${num}/${lcd}`,`${num-1}/${lcd}`,`${num+1}/${lcd}`].filter(x=>x!==ans);
+  return { q:`${n1}/${d1} + ${n2}/${d2} = ?`, a:ans, choices:shuffle([ans,...w.slice(0,3)]) };
+}
+function gcd(a,b){ return b===0?a:gcd(b,a%b); }
+
+function genDecimal(){
+  const a=(rnd(1,99)/10).toFixed(1), b=(rnd(1,99)/10).toFixed(1);
+  const ans=(parseFloat(a)+parseFloat(b)).toFixed(1);
+  return { q:`${a} + ${b} = ?`, a:ans, choices:makeChoices(ans,()=>(rnd(2,200)/10).toFixed(1)) };
+}
+
+function genPlaceValue(){
+  const n=rnd(1000,9999);
+  const places=['ones','tens','hundreds','thousands'];
+  const p=rnd(0,3);
+  const digits=[n%10,Math.floor(n/10)%10,Math.floor(n/100)%10,Math.floor(n/1000)%10];
+  const ans=String(digits[p]);
+  return { q:`What digit is in the ${places[p]} place of ${n}?`, a:ans, choices:makeChoices(ans,()=>String(rnd(0,9))) };
+}
+
+function genArea(){
+  const shapes=['rectangle','triangle'];
+  const s=shapes[rnd(0,1)];
+  if(s==='rectangle'){const w=rnd(2,20),h=rnd(2,20),ans=w*h; return { q:`Area of a rectangle with width ${w} and height ${h}?`, a:ans, choices:makeChoices(ans,()=>rnd(4,400)) }; }
+  const b=rnd(2,20),h=rnd(2,20),ans=b*h/2;
+  return { q:`Area of a triangle with base ${b} and height ${h}?`, a:ans, choices:makeChoices(ans,()=>rnd(2,200)) };
+}
+
+function genWordProblem4(){
+  const items=['apples','books','stickers','cookies','marbles'];
+  const item=items[rnd(0,4)];
+  const a=rnd(10,50),b=rnd(1,a);
+  const ops=[{q:`Tom has ${a} ${item}. He gives away ${b}. How many does he have left?`,a:a-b},{q:`Sara has ${b} ${item}. She gets ${a} more. How many total?`,a:a+b}];
+  const o=ops[rnd(0,1)];
+  return { q:o.q, a:o.a, choices:makeChoices(o.a,()=>rnd(1,100)) };
+}
+
+function genGeometry5(){
+  const r=rnd(2,15), ans=Math.round(Math.PI*r*r);
+  const w=[ans+rnd(1,10),ans-rnd(1,10),2*Math.round(Math.PI*r),r*r].filter(x=>x!==ans&&x>0);
+  return { q:`Area of a circle with radius ${r}? (use π ≈ 3.14)`, a:ans, choices:shuffle([ans,...w.slice(0,3)]) };
+}
+
+function genOrderOps(){
+  const a=rnd(1,10),b=rnd(1,10),c=rnd(1,10);
+  const ans=a+b*c;
+  return { q:`${a} + ${b} × ${c} = ?`, a:ans, choices:makeChoices(ans,()=>rnd(1,120)) };
+}
+
+function genVolume(){
+  const l=rnd(2,10),w=rnd(2,10),h=rnd(2,10),ans=l*w*h;
+  return { q:`Volume of a box: ${l} × ${w} × ${h} = ?`, a:ans, choices:makeChoices(ans,()=>rnd(8,1000)) };
+}
+
+function genPercent(){
+  const pcts=[10,20,25,50,75];
+  const p=pcts[rnd(0,4)];
+  const n=rnd(2,20)*10;
+  const ans=n*p/100;
+  return { q:`What is ${p}% of ${n}?`, a:ans, choices:makeChoices(ans,()=>rnd(1,n)) };
+}
+
+function genRatio(){
+  const a=rnd(1,10),b=rnd(1,10);
+  const parts=['boys','girls','red marbles','blue marbles','cats','dogs'];
+  const p1=parts[rnd(0,5)], p2=parts.filter(x=>x!==p1)[rnd(0,4)];
+  const total=a+b, extra=rnd(1,5), fullTotal=total*extra, ans=a*extra;
+  return { q:`Ratio of ${p1} to ${p2} is ${a}:${b}. If there are ${fullTotal} total, how many ${p1}?`, a:ans, choices:makeChoices(ans,()=>rnd(1,fullTotal)) };
+}
+
+function genIntegers(){
+  const a=rnd(-20,20),b=rnd(-20,20),ans=a+b;
+  return { q:`${a} + (${b}) = ?`, a:ans, choices:makeChoices(ans,()=>rnd(-40,40)) };
+}
+
+function genExpression6(){
+  const x=rnd(1,10),c=rnd(2,8),d=rnd(1,20),ans=c*x+d;
+  return { q:`If x = ${x}, what is ${c}x + ${d}?`, a:ans, choices:makeChoices(ans,()=>rnd(3,100)) };
+}
+
+function genStats(){
+  const nums=[rnd(1,20),rnd(1,20),rnd(1,20),rnd(1,20),rnd(1,20)];
+  const sorted=[...nums].sort((a,b)=>a-b);
+  const med=sorted[2];
+  const sum=nums.reduce((a,b)=>a+b,0);
+  const qs=[{q:`Find the median of: ${nums.join(', ')}`,a:med,gen:()=>rnd(1,20)},{q:`Find the sum of: ${nums.join(', ')}`,a:sum,gen:()=>rnd(sum-10,sum+10)}];
+  const q=qs[rnd(0,1)];
+  return { q:q.q, a:q.a, choices:makeChoices(q.a,q.gen) };
+}
+
+function genAlgebra7(){
+  const x=rnd(1,15),c=rnd(2,9),d=rnd(1,30);
+  const ans=c*x+d;
+  return { q:`Solve for the result: ${c}x + ${d} when x = ${x}`, a:ans, choices:makeChoices(ans,()=>rnd(3,200)) };
+}
+
+function genNegative(){
+  const a=rnd(-15,15),b=rnd(-15,15);
+  const ops=[{op:'×',a:a*b},{op:'+',a:a+b},{op:'−',a:a-b}];
+  const o=ops[rnd(0,2)];
+  return { q:`${a} ${o.op} ${b} = ?`, a:o.a, choices:makeChoices(o.a,()=>rnd(-200,200)) };
+}
+
+function genProportion(){
+  const a=rnd(2,10),b=rnd(2,10),c=rnd(2,10);
+  const ans=b*c/a;
+  if(!Number.isInteger(ans)) return genProportion();
+  return { q:`${a}/x = ${b}/${b*c/a}... if ${a}/${b} = ${c}/x, solve for x`, a:ans, choices:makeChoices(ans,()=>rnd(1,50)) };
+}
+
+function genProbability(){
+  const total=rnd(5,20), fav=rnd(1,total-1);
+  const ans=`${fav}/${total}`;
+  const w=[`${fav+1}/${total}`,`${fav-1||1}/${total}`,`${fav}/${total+1}`,`${total-fav}/${total}`].filter(x=>x!==ans);
+  return { q:`A bag has ${total} marbles, ${fav} are red. P(red) = ?`, a:ans, choices:shuffle([ans,...w.slice(0,3)]) };
+}
+
+function genGeometry7(){
+  const angles=[30,45,60,90,120,150];
+  const a=angles[rnd(0,5)], ans=180-a;
+  return { q:`Supplementary angle of ${a}°?`, a:ans, choices:makeChoices(ans,()=>rnd(10,170)) };
+}
+
+function genPercentAdv(){
+  const original=rnd(50,500), pct=rnd(5,50), ans=Math.round(original*(1+pct/100));
+  return { q:`${original} increased by ${pct}% = ?`, a:ans, choices:makeChoices(ans,()=>rnd(original,original*2)) };
+}
+
+function genInequality(){
+  const c=rnd(2,9), d=rnd(5,40);
+  const ops=['<','>','≤','≥'];
+  const op=ops[rnd(0,3)];
+  const ans=Math.ceil(d/c);
+  return { q:`${c}x ${op} ${d}. What is the smallest integer x that satisfies this?`, a:ans, choices:makeChoices(ans,()=>rnd(1,20)) };
+}
+
+function genLinear(){
+  const ans=rnd(1,20), c=rnd(2,8), d=rnd(1,30);
+  return { q:`Solve: ${c}x + ${d} = ${c*ans+d}`, a:ans, choices:makeChoices(ans,()=>rnd(1,25)) };
+}
+
+function genSlope(){
+  const x1=rnd(-5,5),y1=rnd(-5,5),x2=rnd(-5,5),y2=rnd(-5,5);
+  if(x1===x2) return genSlope();
+  const m=(y2-y1)/(x2-x1);
+  if(!Number.isInteger(m)||Math.abs(m)>10) return genSlope();
+  return { q:`Slope through (${x1},${y1}) and (${x2},${y2})?`, a:m, choices:makeChoices(m,()=>rnd(-8,8)) };
+}
+
+function genPythagorean(){
+  const triples=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10],[9,12,15]];
+  const [a,b,c]=triples[rnd(0,5)];
+  const which=rnd(0,1);
+  if(which===0) return { q:`Right triangle: legs ${a} and ${b}. Hypotenuse = ?`, a:c, choices:makeChoices(c,()=>rnd(5,30)) };
+  return { q:`Right triangle: hypotenuse ${c}, one leg ${a}. Other leg = ?`, a:b, choices:makeChoices(b,()=>rnd(2,28)) };
+}
+
+function genSystems(){
+  const x=rnd(1,10), y=rnd(1,10);
+  const a1=rnd(1,4), a2=rnd(1,4);
+  return { q:`x + y = ${x+y} and x − y = ${x-y}. Find x.`, a:x, choices:makeChoices(x,()=>rnd(1,15)) };
+}
+
+function genExponents(){
+  const base=rnd(2,5),exp=rnd(2,5),ans=Math.pow(base,exp);
+  return { q:`${base}^${exp} = ?`, a:ans, choices:makeChoices(ans,()=>rnd(4,1024)) };
+}
+
+function genFunctions(){
+  const c=rnd(2,8), d=rnd(1,15), x=rnd(1,10), ans=c*x+d;
+  return { q:`f(x) = ${c}x + ${d}. Find f(${x}).`, a:ans, choices:makeChoices(ans,()=>rnd(3,100)) };
+}
+
+function genGeometry8(){
+  const r=rnd(2,12), ans=Math.round(2*Math.PI*r);
+  return { q:`Circumference of circle with radius ${r}? (π ≈ 3.14)`, a:ans, choices:makeChoices(ans,()=>rnd(10,80)) };
+}
+
+function genSciNotation(){
+  const m=rnd(1,9), e=rnd(2,8);
+  const val=m*Math.pow(10,e);
+  const ans=`${m} × 10^${e}`;
+  const w=[`${m+1} × 10^${e}`,`${m} × 10^${e-1}`,`${m} × 10^${e+1}`,`${m-1||1} × 10^${e}`].filter(x=>x!==ans);
+  return { q:`Write ${val.toLocaleString()} in scientific notation:`, a:ans, choices:shuffle([ans,...w.slice(0,3)]) };
+}
+
+function genTrig(){
+  const angles={30:{sin:'1/2',cos:'√3/2',tan:'1/√3'},45:{sin:'√2/2',cos:'√2/2',tan:'1'},60:{sin:'√3/2',cos:'1/2',tan:'√3'}};
+  const ang=[30,45,60][rnd(0,2)];
+  const fns=['sin','cos','tan'];
+  const fn=fns[rnd(0,2)];
+  const ans=angles[ang][fn];
+  const allVals=['1/2','√3/2','1/√3','√2/2','1','√3'];
+  const w=allVals.filter(x=>x!==ans);
+  return { q:`${fn}(${ang}°) = ?`, a:ans, choices:shuffle([ans,...w.slice(0,3)]) };
+}
+
+function genLog(){
+  const bases=[2,3,10];
+  const b=bases[rnd(0,2)];
+  const exp=rnd(1,5), ans=Math.pow(b,exp);
+  return { q:`log_${b}(${ans}) = ?`, a:exp, choices:makeChoices(exp,()=>rnd(1,8)) };
+}
+
+function genPoly(){
+  const a=rnd(-5,5), ans=rnd(-5,5);
+  const c=-(a+ans), d=a*ans;
+  return { q:`Factor: x² ${c>=0?'+':''}${c}x ${d>=0?'+':''}${d} = 0. One root is ${a}, find the other.`, a:ans, choices:makeChoices(ans,()=>rnd(-8,8)) };
+}
+
+function genSequence(){
+  const types=['arithmetic','geometric'];
+  const t=types[rnd(0,1)];
+  if(t==='arithmetic'){
+    const d=rnd(2,10), a1=rnd(1,20), n=rnd(5,12), ans=a1+(n-1)*d;
+    return { q:`Arithmetic: first term ${a1}, common diff ${d}. Term #${n} = ?`, a:ans, choices:makeChoices(ans,()=>rnd(a1,a1+d*15)) };
+  }
+  const r=rnd(2,4), a1=rnd(1,5), n=rnd(3,6), ans=a1*Math.pow(r,n-1);
+  return { q:`Geometric: first term ${a1}, ratio ${r}. Term #${n} = ?`, a:ans, choices:makeChoices(ans,()=>rnd(2,500)) };
+}
+
+function genStats12(){
+  const data=[rnd(60,100),rnd(60,100),rnd(60,100),rnd(60,100),rnd(60,100)];
+  const mean=Math.round(data.reduce((a,b)=>a+b,0)/data.length);
+  return { q:`Find the mean of: ${data.join(', ')}`, a:mean, choices:makeChoices(mean,()=>rnd(60,100)) };
+}
+
+function genComplex(){
+  const a=rnd(1,8), b=rnd(1,8), c=rnd(1,8), d=rnd(1,8);
+  const re=a+c, im=b+d;
+  const ans=`${re}+${im}i`;
+  const w=[`${re-1}+${im}i`,`${re}+${im-1}i`,`${a+d}+${b+c}i`].filter(x=>x!==ans);
+  return { q:`(${a}+${b}i) + (${c}+${d}i) = ?`, a:ans, choices:shuffle([ans,...w.slice(0,3)]) };
+}
+
+function genPreCalc(){
+  const xs=rnd(1,10), c=rnd(2,6), ans=c*xs*xs;
+  return { q:`If f(x) = ${c}x², find f(${xs})`, a:ans, choices:makeChoices(ans,()=>rnd(2,600)) };
+}
+
+function genSATAlgebra(){
+  const x=rnd(1,20), a=rnd(2,8), b=rnd(1,30), c=rnd(2,8), d=rnd(1,30);
+  const rhs=a*x+b, lhs=c, adj=(rhs-d);
+  return { q:`Solve: ${a}x + ${b} = ${a*x+b}`, a:x, choices:makeChoices(x,()=>rnd(1,25)) };
+}
+
+function genSATProblem(){
+  const r=rnd(5,30), p=rnd(10,50), ans=Math.round(r*(1+p/100));
+  return { q:`A shirt costs $${r}. After a ${p}% markup, the price is?`, a:`$${ans}`, choices:makeChoices(`$${ans}`,()=>`$${rnd(r,r*2)}`) };
+}
+
+function genSATData(){
+  const data=[rnd(10,50),rnd(10,50),rnd(10,50),rnd(10,50),rnd(10,50)];
+  const mean=Math.round(data.reduce((a,b)=>a+b)/data.length);
+  return { q:`Mean of ${data.join(', ')} = ?`, a:mean, choices:makeChoices(mean,()=>rnd(10,50)) };
+}
+
+function genSATAdvanced(){
+  const a=rnd(1,6), ans=a*a;
+  return { q:`If x² = ${ans}, what are the possible values of x?`, a:`±${a}`, choices:shuffle([`±${a}`,`${a}`,`-${a}`,`±${a+1}`]) };
+}
+
+function genSATGeometry(){
+  const r=rnd(3,15), ans=Math.round(Math.PI*r*r);
+  return { q:`Area of circle with radius ${r}? (nearest whole number)`, a:ans, choices:makeChoices(ans,()=>rnd(ans-20,ans+20)) };
+}
+
+function genSATWord(){
+  const speed=rnd(40,80), time=rnd(2,6), ans=speed*time;
+  return { q:`A car travels at ${speed} mph for ${time} hours. Distance?`, a:`${ans} miles`, choices:makeChoices(`${ans} miles`,()=>`${rnd(80,500)} miles`) };
+}
+
+function genSATInequality(){
+  const c=rnd(2,6), d=rnd(10,50);
+  const ans=Math.ceil(d/c);
+  return { q:`${c}x > ${d}. Smallest integer x?`, a:ans, choices:makeChoices(ans,()=>rnd(1,20)) };
+}
+
+// ══════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════
+let state = {
+  grade: null, topic: null,
+  questions: [], current: 0, score: 0, wrong: 0,
+  timerInterval: null, timeLeft: 30, timePerQ: [],
+  startTime: null
+};
+const TOTAL_Q = 10;
+const TIME_PER_Q = 30;
+const scores = JSON.parse(localStorage.getItem('mathStarsScores')||'[]');
+
+// ══════════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════════
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(`screen-${name}`).classList.add('active');
+  if(name==='grades') renderScoreboard();
+}
+
+function selectGrade(g){
+  state.grade=g;
+  const grade=GRADES[g];
+  document.getElementById('topic-title').textContent=`${grade.emoji} ${grade.label}`;
+  const grid=document.getElementById('topic-grid');
+  grid.innerHTML='';
+  Object.entries(grade.topics).forEach(([name,data])=>{
+    const btn=document.createElement('button');
+    btn.className='topic-btn';
+    btn.innerHTML=`<span class="t-emoji">${data.emoji}</span>${name}`;
+    btn.onclick=()=>startQuiz(name,data.gen);
+    grid.appendChild(btn);
+  });
+  showScreen('topics');
+}
+
+function startQuiz(topicName, genFn){
+  state.topic=topicName;
+  state.questions=[];
+  state.current=0; state.score=0; state.wrong=0;
+  state.timePerQ=[];
+  for(let i=0;i<TOTAL_Q;i++) state.questions.push(genFn());
+  document.getElementById('q-topic-label').textContent=`${GRADES[state.grade].label} — ${topicName}`;
+  document.getElementById('q-total').textContent=TOTAL_Q;
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q=state.questions[state.current];
+  document.getElementById('q-num').textContent=state.current+1;
+  document.getElementById('progress-fill').style.width=`${(state.current/TOTAL_Q)*100}%`;
+  document.getElementById('question-text').textContent=q.q;
+  document.getElementById('feedback-msg').textContent='';
+  document.getElementById('feedback-msg').className='feedback-msg';
+
+  const choicesDiv=document.getElementById('choices');
+  choicesDiv.innerHTML='';
+  q.choices.forEach(c=>{
+    const btn=document.createElement('button');
+    btn.className='choice-btn';
+    btn.textContent=c;
+    btn.onclick=()=>answerQ(c, q.a, btn);
+    choicesDiv.appendChild(btn);
+  });
+
+  clearInterval(state.timerInterval);
+  state.timeLeft=TIME_PER_Q;
+  state.startTime=Date.now();
+  updateTimer();
+  state.timerInterval=setInterval(()=>{
+    state.timeLeft--;
+    updateTimer();
+    if(state.timeLeft<=0){ clearInterval(state.timerInterval); timeOut(); }
+  },1000);
+}
+
+function updateTimer(){
+  const badge=document.getElementById('timer-badge');
+  badge.textContent=state.timeLeft;
+  badge.className='timer-badge';
+  if(state.timeLeft<=10) badge.classList.add('warning');
+  if(state.timeLeft<=5)  badge.classList.add('danger');
+}
+
+function answerQ(chosen, correct, btn){
+  clearInterval(state.timerInterval);
+  const elapsed=Math.round((Date.now()-state.startTime)/1000);
+  state.timePerQ.push(elapsed);
+
+  document.querySelectorAll('.choice-btn').forEach(b=>{
+    b.disabled=true;
+    if(String(b.textContent)===String(correct)) b.classList.add('correct');
+  });
+
+  const fb=document.getElementById('feedback-msg');
+  if(String(chosen)===String(correct)){
+    state.score++;
+    btn.classList.add('correct');
+    fb.textContent='🎉 Correct!';
+    fb.className='feedback-msg correct';
+  } else {
+    state.wrong++;
+    btn.classList.add('wrong');
+    fb.textContent=`❌ Answer: ${correct}`;
+    fb.className='feedback-msg wrong';
+  }
+  setTimeout(nextQ, 1200);
+}
+
+function timeOut(){
+  const q=state.questions[state.current];
+  state.timePerQ.push(TIME_PER_Q);
+  state.wrong++;
+  document.querySelectorAll('.choice-btn').forEach(b=>{
+    b.disabled=true;
+    if(String(b.textContent)===String(q.a)) b.classList.add('correct');
+  });
+  const fb=document.getElementById('feedback-msg');
+  fb.textContent=`⏰ Time's up! Answer: ${q.a}`;
+  fb.className='feedback-msg wrong';
+  setTimeout(nextQ, 1400);
+}
+
+function nextQ(){
+  state.current++;
+  if(state.current>=TOTAL_Q) showResults();
+  else renderQuestion();
+}
+
+function confirmQuit(){
+  if(confirm('Quit this quiz?')){ clearInterval(state.timerInterval); showScreen('grades'); }
+}
+
+function retryQuiz(){
+  const grade=GRADES[state.grade];
+  startQuiz(state.topic, grade.topics[state.topic].gen);
+}
+
+// ── Results ──
+function showResults(){
+  const pct=Math.round(state.score/TOTAL_Q*100);
+  const avgTime=state.timePerQ.length?Math.round(state.timePerQ.reduce((a,b)=>a+b)/state.timePerQ.length):0;
+
+  document.getElementById('stat-correct').textContent=state.score;
+  document.getElementById('stat-wrong').textContent=state.wrong;
+  document.getElementById('stat-time').textContent=`${avgTime}s`;
+
+  let emoji,title,badge;
+  if(pct===100){emoji='🏆';title='Perfect Score!';badge='🥇 Gold Star Master';}
+  else if(pct>=80){emoji='🌟';title='Amazing Work!';badge='🥈 Star Achiever';}
+  else if(pct>=60){emoji='👍';title='Good Job!';badge='🥉 Rising Star';}
+  else{emoji='💪';title='Keep Practicing!';badge='🎯 Keep Going!';}
+
+  document.getElementById('results-emoji').textContent=emoji;
+  document.getElementById('results-title').textContent=title;
+  document.getElementById('results-score').textContent=`${pct}%`;
+  document.getElementById('results-sub').textContent=`${state.score} out of ${TOTAL_Q} correct`;
+  document.getElementById('badge-earned').textContent=badge;
+
+  // Save score
+  const entry={grade:GRADES[state.grade].label,topic:state.topic,score:pct,date:new Date().toLocaleDateString()};
+  scores.unshift(entry);
+  if(scores.length>20) scores.pop();
+  localStorage.setItem('mathStarsScores',JSON.stringify(scores));
+
+  if(pct>=80) launchConfetti();
+  showScreen('results');
+}
+
+// ── Scoreboard ──
+function renderScoreboard(){
+  const section=document.getElementById('scoreboard-section');
+  const list=document.getElementById('score-list');
+  if(!scores.length){ section.style.display='none'; return; }
+  section.style.display='block';
+  list.innerHTML=scores.slice(0,8).map(s=>`
+    <div class="score-item">
+      <span>${s.grade} — ${s.topic}</span>
+      <span style="color:var(--muted);font-size:0.8rem">${s.date}</span>
+      <span class="score-badge">${s.score}%</span>
+    </div>`).join('');
+}
+
+// ── Confetti ──
+function launchConfetti(){
+  const colors=['#FF6B6B','#4ECDC4','#FFE66D','#A855F7','#3B82F6','#22C55E','#F97316'];
+  for(let i=0;i<60;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');
+      el.className='confetti-piece';
+      el.style.cssText=`left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*0.5}s;transform:rotate(${Math.random()*360}deg)`;
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(), 3000);
+    }, i*30);
+  }
+}
+
+// Init
+renderScoreboard();
+</script>
+</body>
+</html>
