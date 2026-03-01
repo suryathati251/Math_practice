@@ -109,6 +109,10 @@
   }
   .grade-card .grade-desc { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
 
+  .gk  { color: #FF6B6B; } .gk::before  { background: #FF6B6B; }
+  .g1  { color: #FF9F43; } .g1::before  { background: #FF9F43; }
+  .g2  { color: #FECA57; } .g2::before  { background: #FECA57; }
+  .g3  { color: #48DBFB; } .g3::before  { background: #48DBFB; }
   .g4  { color: #EF4444; } .g4::before  { background: #EF4444; }
   .g5  { color: #F97316; } .g5::before  { background: #F97316; }
   .g6  { color: #EAB308; } .g6::before  { background: #EAB308; }
@@ -489,6 +493,26 @@
   <!-- GRADE SELECT -->
   <div id="screen-grades" class="screen active">
     <div class="grade-grid">
+      <div class="grade-card gk" onclick="selectGrade('k')">
+        <span class="emoji">🌈</span>
+        <span class="grade-name">Kindergarten</span>
+        <span class="grade-desc">Counting, Shapes & more</span>
+      </div>
+      <div class="grade-card g1" onclick="selectGrade('1')">
+        <span class="emoji">🐣</span>
+        <span class="grade-name">1st Grade</span>
+        <span class="grade-desc">Adding, Subtracting & more</span>
+      </div>
+      <div class="grade-card g2" onclick="selectGrade('2')">
+        <span class="emoji">🐸</span>
+        <span class="grade-name">2nd Grade</span>
+        <span class="grade-desc">Numbers to 1000, Time & more</span>
+      </div>
+      <div class="grade-card g3" onclick="selectGrade('3')">
+        <span class="emoji">🦄</span>
+        <span class="grade-name">3rd Grade</span>
+        <span class="grade-desc">Multiplication, Fractions & more</span>
+      </div>
       <div class="grade-card g4" onclick="selectGrade('4')">
         <span class="emoji">🦊</span>
         <span class="grade-name">4th Grade</span>
@@ -621,6 +645,66 @@
 //  DATA
 // ══════════════════════════════════════════════
 const GRADES = {
+  'k': {
+    label: 'Kindergarten',
+    emoji: '🌈',
+    color: '#FF6B6B',
+    topics: {
+      'Counting to 10':    { emoji: '🔢', gen: () => genCountTo10() },
+      'Counting to 20':    { emoji: '🔟', gen: () => genCountTo20() },
+      'Adding to 5':       { emoji: '➕', gen: () => genAddK(1,5) },
+      'Subtracting to 5':  { emoji: '➖', gen: () => genSubK(1,5) },
+      'Shapes':            { emoji: '🔷', gen: () => genShapesK() },
+      'More or Less':      { emoji: '⚖️', gen: () => genMoreLess() },
+      'Number Order':      { emoji: '📋', gen: () => genNumberOrder() },
+      'Missing Number':    { emoji: '❓', gen: () => genMissingK() },
+    }
+  },
+  '1': {
+    label: '1st Grade',
+    emoji: '🐣',
+    color: '#FF9F43',
+    topics: {
+      'Adding to 20':      { emoji: '➕', gen: () => genAddK(1,20) },
+      'Subtracting to 20': { emoji: '➖', gen: () => genSubK(1,20) },
+      'Place Value':       { emoji: '🔢', gen: () => genPlaceValue1() },
+      'Comparing Numbers': { emoji: '⚖️', gen: () => genCompare1() },
+      'Shapes':            { emoji: '🔷', gen: () => genShapes1() },
+      'Measuring':         { emoji: '📏', gen: () => genMeasure1() },
+      'Time':              { emoji: '🕐', gen: () => genTime1() },
+      'Word Problems':     { emoji: '📖', gen: () => genWordK() },
+    }
+  },
+  '2': {
+    label: '2nd Grade',
+    emoji: '🐸',
+    color: '#F59E0B',
+    topics: {
+      'Adding to 100':     { emoji: '➕', gen: () => genAdd(10,99) },
+      'Subtracting to 100':{ emoji: '➖', gen: () => genSub(10,99) },
+      'Skip Counting':     { emoji: '🔢', gen: () => genSkipCount() },
+      'Place Value':       { emoji: '📊', gen: () => genPlaceValue2() },
+      'Measuring':         { emoji: '📏', gen: () => genMeasure2() },
+      'Time':              { emoji: '🕐', gen: () => genTime2() },
+      'Even & Odd':        { emoji: '🔵', gen: () => genEvenOdd() },
+      'Word Problems':     { emoji: '📖', gen: () => genWord2() },
+    }
+  },
+  '3': {
+    label: '3rd Grade',
+    emoji: '🦄',
+    color: '#06B6D4',
+    topics: {
+      'Multiplication':    { emoji: '✖️', gen: () => genMul(2,10) },
+      'Division':          { emoji: '➗', gen: () => genDiv(2,10) },
+      'Fractions':         { emoji: '½', gen: () => genFraction3() },
+      'Addition':          { emoji: '➕', gen: () => genAdd(10,999) },
+      'Subtraction':       { emoji: '➖', gen: () => genSub(10,999) },
+      'Area':              { emoji: '📐', gen: () => genArea3() },
+      'Time':              { emoji: '🕐', gen: () => genTime3() },
+      'Word Problems':     { emoji: '📖', gen: () => genWord3() },
+    }
+  },
   '4': {
     label: '4th Grade',
     emoji: '🦊',
@@ -742,6 +826,192 @@ function makeChoices(correct, gen, count=4){
     if(!wrong.has(String(c))){ wrong.add(String(c)); choices.push(c); }
   }
   return shuffle(choices);
+}
+
+// ── Kindergarten generators ───────────────────
+function genCountTo10(){
+  const n=rnd(1,10);
+  const emojis=['🍎','⭐','🐸','🌸','🐶','🎈','🍭','🐱','🌟','🦋'];
+  const e=emojis[rnd(0,9)];
+  return { q:`How many? ${e.repeat(n)}`, a:n, choices:makeChoices(n,()=>rnd(1,10)) };
+}
+function genCountTo20(){
+  const n=rnd(11,20);
+  return { q:`What number comes after ${n-1}?`, a:n, choices:makeChoices(n,()=>rnd(10,20)) };
+}
+function genAddK(min,max){
+  const a=rnd(min,Math.floor(max/2)), b=rnd(0,max-a), ans=a+b;
+  return { q:`${a} + ${b} = ?`, a:ans, choices:makeChoices(ans,()=>rnd(0,max)) };
+}
+function genSubK(min,max){
+  const a=rnd(min,max), b=rnd(0,a), ans=a-b;
+  return { q:`${a} - ${b} = ?`, a:ans, choices:makeChoices(ans,()=>rnd(0,max)) };
+}
+function genShapesK(){
+  const shapes=[
+    {name:'circle',sides:0},{name:'triangle',sides:3},
+    {name:'square',sides:4},{name:'rectangle',sides:4},{name:'pentagon',sides:5}
+  ];
+  const s=shapes[rnd(0,4)];
+  const qs=[
+    {q:`How many sides does a ${s.name} have?`,a:s.sides,gen:()=>rnd(0,6)},
+    {q:`A shape with ${s.sides} sides is called a ____`,a:s.name,choices:shuffle(shapes.map(x=>x.name))}
+  ];
+  const q=qs[rnd(0,1)];
+  if(q.choices) return { q:q.q, a:q.a, choices:q.choices };
+  return { q:q.q, a:q.a, choices:makeChoices(q.a,q.gen) };
+}
+function genMoreLess(){
+  const a=rnd(1,20), b=rnd(1,20);
+  if(a===b) return genMoreLess();
+  const ans = a>b ? String(a) : String(b);
+  return { q:`Which is MORE: ${a} or ${b}?`, a:ans, choices:shuffle([String(a),String(b),String(Math.max(a,b)+1),String(Math.min(a,b)-1<0?0:Math.min(a,b)-1)]) };
+}
+function genNumberOrder(){
+  const n=rnd(1,18);
+  const qs=[
+    {q:`What comes BEFORE ${n+1}?`,a:n},
+    {q:`What comes AFTER ${n}?`,a:n+1},
+    {q:`What comes BETWEEN ${n} and ${n+2}?`,a:n+1}
+  ];
+  const q=qs[rnd(0,2)];
+  return { q:q.q, a:q.a, choices:makeChoices(q.a,()=>rnd(1,20)) };
+}
+function genMissingK(){
+  const a=rnd(0,8), b=rnd(1,5), ans=a+b;
+  const qs=[
+    {q:`${a} + ___ = ${ans}`,a:b},
+    {q:`___ + ${b} = ${ans}`,a:a}
+  ];
+  const q=qs[rnd(0,1)];
+  return { q:q.q, a:q.a, choices:makeChoices(q.a,()=>rnd(0,9)) };
+}
+function genWordK(){
+  const names=['Sam','Mia','Leo','Zoe','Jay'];
+  const items=['balloons','apples','cookies','stars','flowers'];
+  const n=names[rnd(0,4)], item=items[rnd(0,4)];
+  const a=rnd(1,9), b=rnd(1,9-a);
+  return { q:`${n} has ${a} ${item} and gets ${b} more. How many?`, a:a+b, choices:makeChoices(a+b,()=>rnd(1,15)) };
+}
+
+// ── 1st Grade generators ──────────────────────
+function genPlaceValue1(){
+  const n=rnd(10,99);
+  const qs=[
+    {q:`How many TENS in ${n}?`, a:Math.floor(n/10)},
+    {q:`How many ONES in ${n}?`, a:n%10}
+  ];
+  const q=qs[rnd(0,1)];
+  return { q:q.q, a:q.a, choices:makeChoices(q.a,()=>rnd(0,9)) };
+}
+function genCompare1(){
+  const a=rnd(1,99), b=rnd(1,99);
+  if(a===b) return genCompare1();
+  const ops=['greater than','less than'];
+  const op=ops[rnd(0,1)];
+  const ans = (op==='greater than') ? (a>b?'True':'False') : (a<b?'True':'False');
+  return { q:`Is ${a} ${op} ${b}?`, a:ans, choices:['True','False'] };
+}
+function genShapes1(){
+  const shapes3d=[
+    {name:'cube',faces:6},{name:'sphere',faces:0},{name:'cone',faces:1},{name:'cylinder',faces:2}
+  ];
+  const s=shapes3d[rnd(0,3)];
+  return { q:`How many flat faces does a ${s.name} have?`, a:s.faces, choices:makeChoices(s.faces,()=>rnd(0,8)) };
+}
+function genMeasure1(){
+  const items=[
+    {item:'pencil',len:rnd(4,8)},{item:'book',len:rnd(6,12)},{item:'crayon',len:rnd(3,6)}
+  ];
+  const obj=items[rnd(0,2)];
+  return { q:`A ${obj.item} is ${obj.len} inches long. How many inches is 2 of them?`, a:obj.len*2, choices:makeChoices(obj.len*2,()=>rnd(4,24)) };
+}
+function genTime1(){
+  const h=rnd(1,12);
+  const qs=[
+    {q:`What time is shown: ${h}:00?`, a:`${h} o'clock`, choices:shuffle([`${h} o'clock`,`${h}:30`,`half past ${h}`,`${h===12?1:h+1} o'clock`])},
+    {q:`What time is 30 minutes after ${h}:00?`, a:`${h}:30`, choices:shuffle([`${h}:30`,`${h}:15`,`${h}:00`,`${h===12?1:h+1}:00`])}
+  ];
+  const q=qs[rnd(0,1)];
+  return { q:q.q, a:q.a, choices:q.choices };
+}
+
+// ── 2nd Grade generators ──────────────────────
+function genSkipCount(){
+  const skips=[2,5,10];
+  const skip=skips[rnd(0,2)];
+  const start=rnd(0,5)*skip;
+  const seq=[start,start+skip,start+2*skip,'?',start+4*skip];
+  const ans=start+3*skip;
+  return { q:`Skip count by ${skip}s: ${seq.join(', ')}  What is ?`, a:ans, choices:makeChoices(ans,()=>rnd(0,ans+skip*2)) };
+}
+function genPlaceValue2(){
+  const n=rnd(100,999);
+  const places=['ones','tens','hundreds'];
+  const p=rnd(0,2);
+  const digits=[n%10,Math.floor(n/10)%10,Math.floor(n/100)%10];
+  return { q:`What digit is in the ${places[p]} place of ${n}?`, a:digits[p], choices:makeChoices(digits[p],()=>rnd(0,9)) };
+}
+function genMeasure2(){
+  const cm=rnd(5,30);
+  return { q:`An object is ${cm} cm long. How many mm is that? (1 cm = 10 mm)`, a:cm*10, choices:makeChoices(cm*10,()=>rnd(50,300)) };
+}
+function genTime2(){
+  const h=rnd(1,12), m=rnd(1,11)*5;
+  const ans=`${h}:${m<10?'0'+m:m}`;
+  const wrong=`${h}:${(m+5)%60<10?'0'+(m+5)%60:(m+5)%60}`;
+  return { q:`The clock shows ${h} hours and ${m} minutes. What time is it?`, a:ans, choices:shuffle([ans,wrong,`${h===12?1:h+1}:${m<10?'0'+m:m}`,`${h}:00`]) };
+}
+function genEvenOdd(){
+  const n=rnd(1,30);
+  const ans=n%2===0?'Even':'Odd';
+  return { q:`Is ${n} Even or Odd?`, a:ans, choices:['Even','Odd'] };
+}
+function genWord2(){
+  const items=['crayons','stickers','books','pencils','erasers'];
+  const item=items[rnd(0,4)];
+  const a=rnd(20,80), b=rnd(5,a-5);
+  const qs=[
+    {q:`A box has ${a} ${item}. ${b} are used. How many left?`, a:a-b},
+    {q:`${a} ${item} on Monday, ${b} added Tuesday. Total?`, a:a+b}
+  ];
+  const q=qs[rnd(0,1)];
+  return { q:q.q, a:q.a, choices:makeChoices(q.a,()=>rnd(1,100)) };
+}
+
+// ── 3rd Grade generators ──────────────────────
+function genFraction3(){
+  const denoms=[2,3,4,6,8];
+  const d=denoms[rnd(0,4)], n=rnd(1,d-1);
+  const qs=[
+    {q:`What fraction of the shape is shaded if ${n} out of ${d} equal parts are shaded?`, a:`${n}/${d}`, choices:shuffle([`${n}/${d}`,`${d}/${n}`,`${n+1}/${d}`,`${n}/${d+1}`])},
+    {q:`Which fraction is larger: ${n}/${d} or ${n+1}/${d}?`, a:`${n+1}/${d}`, choices:shuffle([`${n}/${d}`,`${n+1}/${d}`,'They are equal',`${n-1||1}/${d}`])}
+  ];
+  const q=qs[rnd(0,1)];
+  return { q:q.q, a:q.a, choices:q.choices };
+}
+function genArea3(){
+  const w=rnd(2,10), h=rnd(2,10);
+  return { q:`A rectangle is ${w} units wide and ${h} units tall. What is the area?`, a:w*h, choices:makeChoices(w*h,()=>rnd(4,100)) };
+}
+function genTime3(){
+  const h=rnd(1,12), m=rnd(0,11)*5;
+  const elapsed=rnd(1,5)*5;
+  const newM=(m+elapsed)%60;
+  const newH=m+elapsed>=60?(h===12?1:h+1):h;
+  const ans=`${newH}:${newM<10?'0'+newM:newM}`;
+  return { q:`It is ${h}:${m<10?'0'+m:m}. What time will it be in ${elapsed} minutes?`, a:ans, choices:makeChoices(ans,()=>`${rnd(1,12)}:${rnd(0,11)*5<10?'0'+rnd(0,11)*5:rnd(0,11)*5}`) };
+}
+function genWord3(){
+  const items=['stickers','trading cards','marbles','stamps','coins'];
+  const item=items[rnd(0,4)];
+  const groups=rnd(2,9), perGroup=rnd(2,9);
+  const qs=[
+    {q:`There are ${groups} groups of ${perGroup} ${item}. How many total?`, a:groups*perGroup},
+    {q:`${groups*perGroup} ${item} shared equally among ${groups} kids. How many each?`, a:perGroup}
+  ];
+  const q=qs[rnd(0,1)];
+  return { q:q.q, a:q.a, choices:makeChoices(q.a,()=>rnd(1,81)) };
 }
 
 function genMul(min,max){ const a=rnd(min,max),b=rnd(min,max),ans=a*b; return { q:`${a} × ${b} = ?`, a:ans, choices:makeChoices(ans,()=>rnd(min*min,max*max)) }; }
